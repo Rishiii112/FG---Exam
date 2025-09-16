@@ -1,0 +1,9 @@
+<h3>Cart</h3>
+
+<ul>
+  <li *ngFor="let item of cart">
+    {{ item.name }} - Quantity: {{ item.qty }} - ₱{{ item.price }}
+  </li>
+</ul>
+
+<p>Total items: {{ totalItems() }}</p>

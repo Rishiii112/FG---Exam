@@ -1,0 +1,15 @@
+<h2>Products</h2>
+
+<input type="text" placeholder="Search products" [(ngModel)]="searchTerm" />
+
+<ul>
+  <li *ngFor="let product of filteredProducts()">
+    {{ product.name }} - ₱{{ product.price }} - {{ product.stock }}
+    <span *ngIf="product.stock === 0" style="color:red">Out of Stock</span>
+    <button *ngIf="product.stock > 0" (click)="addToCart(product)">Add to Cart</button>
+  </li>
+</ul>
+
+<hr>
+
+<app-cart [cart]="cart"></app-cart>
